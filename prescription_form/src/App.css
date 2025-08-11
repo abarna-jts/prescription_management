@@ -1,0 +1,163 @@
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.img_fluid {
+  width: 100%;
+  height: auto;
+}
+
+.logo_img {
+  width: 130px;
+  height: auto;
+}
+
+.profile_img img {
+  width: 50px;
+  height: auto;
+}
+
+.media:hover {
+  color: red;
+  font-weight: 600;
+}
+
+.media {
+  position: relative;
+  /* So the icon can be positioned relative to this */
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+
+.media:hover {
+  color: red;
+  font-weight: 600;
+}
+
+/* Add dropdown icon on hover */
+.media:hover::after {
+  content: "\25BC";
+  /* Font Awesome unicode for chevron-down */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  /* Required for solid icons */
+  margin-left: 8px;
+  display: inline-block;
+}
+
+.media::after {
+  content: "\25BC";
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.media:hover::after {
+  transform: rotate(180deg);
+  /* Flip the arrow on hover */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+ul {
+  list-style: none;
+}
+
+.sidebar-nav {
+  padding-left: 0rem;
+}
+
+.sidebar-nav {
+  margin: 35px 0px;
+}
+
+/* Sidebar should have a fixed width */
+.sidebar_wrapper {
+  width: 250px;
+  /* or whatever width you want */
+  min-height: 100vh;
+  /* full height */
+  background: #f8f9fa;
+  /* light bg */
+}
+
+/* Make sure main content does not overlap sidebar */
+.flex-grow-1 {
+  background: #fff;
+}
+
+.form-label {
+  text-align: start;
+  font-size: 17px;
+  color: #404040;
+}
+
+.sub_heading {
+  text-align: start;
+  font-size: 20px;
+  font-family: 600;
+  text-decoration: underline;
+  font-family: Times New Roman, Times, serif;
+}
+
+.prescription_table thead tr th{
+    color: #fff;
+}
+
+.btn-primary{
+  background-color: #457d99 !important;
+  border: none !important;
+}
+
+.css-1nmdiq5-menu{
+  overflow: auto;
+  height: auto;
+}
+
+.css-19qnlrw-MuiFormLabel-root-MuiInputLabel-root {
+  line-height: 13px !important;
+}
+
+.css-1tlcqt-MuiAutocomplete-root .MuiOutlinedInput-root {
+    padding: 0px 9px !important;
+}
