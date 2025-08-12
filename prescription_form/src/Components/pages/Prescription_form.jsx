@@ -7,7 +7,6 @@ import axios from 'axios';
 
 function Prescription_form() {
   const [formData, setFormData] = useState({
-    patient_id: '',
     patient_name: '',
     age: '',
     phone_no: '',
@@ -53,8 +52,8 @@ function Prescription_form() {
   };
 
   const apiRoute = axios.create({
-        baseURL: import.meta.env.VITE_API_BASE_URL,
-    });
+    baseURL: import.meta.env.VITE_API_BASE_URL,
+  });
 
   const handleRemoveRow = (index) => {
     setRows(prevRows => prevRows.filter((_, i) => i !== index));
@@ -103,7 +102,18 @@ function Prescription_form() {
   };
 
   const handleSubmit = async (e) => {
+
     e.preventDefault();
+
+    if (!formData.gender) {
+      alert("Please select Gender Category.");
+      return;
+    }
+
+    if (!formData.patient_type) {
+      alert("Please select Patient Type.");
+      return;
+    }
 
     const flattenField = (field) => rows.map(r => r[field] || '').join(',');
 
@@ -132,6 +142,15 @@ function Prescription_form() {
     }
   };
 
+  // const PrescriptionID = (e) =>{
+  //   e.preventDefault();
+  //   const count = 
+  //   const prescriptionID = "PID00".count;
+
+  //   console.log(prescriptionID);
+
+  // }
+
   return (
     <div>
       <Container fluid>
@@ -151,24 +170,14 @@ function Prescription_form() {
             <Row>
               <Col md={6}>
                 <Form.Group as={Row} className="mb-3">
-                  <Form.Label column sm={4}>Patient ID :</Form.Label>
-                  <Col sm={6}>
-                    <Form.Control
-                      type='text'
-                      name='patient_id'
-                      value={formData.patient_id}
-                      onChange={handleInputChange} />
-                  </Col>
-                </Form.Group>
-
-                <Form.Group as={Row} className="mb-3">
                   <Form.Label column sm={4}>Patient Name :</Form.Label>
                   <Col sm={6}>
                     <Form.Control
                       type='text'
                       name='patient_name'
                       value={formData.patient_name}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
 
@@ -179,7 +188,8 @@ function Prescription_form() {
                       type='text'
                       name='age'
                       value={formData.age}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
 
@@ -190,7 +200,8 @@ function Prescription_form() {
                       type='number'
                       name='phone_no'
                       value={formData.phone_no}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
 
@@ -248,7 +259,8 @@ function Prescription_form() {
                       type='text'
                       name='location'
                       value={formData.location}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
               </Col>
@@ -263,7 +275,8 @@ function Prescription_form() {
                       type='text'
                       name='dr_name'
                       value={formData.dr_name}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
                 <Form.Group as={Row} className="mb-3">
@@ -273,7 +286,8 @@ function Prescription_form() {
                       type='date'
                       name='prescription_date'
                       value={formData.prescription_date}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
                 <Form.Group as={Row} className="mb-3">
@@ -283,7 +297,8 @@ function Prescription_form() {
                       type='text'
                       name='spo2'
                       value={formData.spo2}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
                 <Form.Group as={Row} className="mb-3">
@@ -293,7 +308,8 @@ function Prescription_form() {
                       type='text'
                       name='hospital_name'
                       value={formData.hospital_name}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
 
@@ -306,7 +322,8 @@ function Prescription_form() {
                       type='text'
                       name='weight'
                       value={formData.weight}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
                 <Form.Group as={Row} className="mb-3">
@@ -316,7 +333,8 @@ function Prescription_form() {
                       type='text'
                       name='temperature'
                       value={formData.temperature}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
                 <Form.Group as={Row} className="mb-3">
@@ -326,7 +344,8 @@ function Prescription_form() {
                       type='text'
                       name='bp'
                       value={formData.bp}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
                 <Form.Group as={Row} className="mb-3">
@@ -334,7 +353,8 @@ function Prescription_form() {
                   <Col sm={6}>
                     <Form.Control as="textarea" rows={1} name='instruction'
                       value={formData.instruction}
-                      onChange={handleInputChange} />
+                      onChange={handleInputChange}
+                      required />
                   </Col>
                 </Form.Group>
               </Col>
@@ -346,7 +366,8 @@ function Prescription_form() {
                     <Col sm={8}>
                       <Form.Control as="textarea" rows={1} name='advice'
                         value={formData.advice}
-                        onChange={handleInputChange} />
+                        onChange={handleInputChange}
+                        required />
                     </Col>
                   </Form.Group>
                 </Col>
@@ -356,7 +377,8 @@ function Prescription_form() {
                     <Col sm={8}>
                       <Form.Control as="textarea" rows={1} name='follow_up'
                         value={formData.follow_up}
-                        onChange={handleInputChange} />
+                        onChange={handleInputChange}
+                        required />
                     </Col>
                   </Form.Group>
                 </Col>
@@ -366,7 +388,8 @@ function Prescription_form() {
                     <Col sm={8}>
                       <Form.Control as="textarea" rows={1} name='diagnosis'
                         value={formData.diagnosis}
-                        onChange={handleInputChange} />
+                        onChange={handleInputChange}
+                        required />
                     </Col>
                   </Form.Group>
                 </Col>
@@ -408,6 +431,7 @@ function Prescription_form() {
                               options={medicineOptions}
                               value={rows[i].medicine}
                               onChange={(event, newValue) => handleMedicineChange(i, newValue)}
+                              required
                               // value={rows.medicine}
                               // onChange={(event, newValue) => handleMedicineChange(i, newValue)}
                               renderInput={(params) => (
@@ -432,12 +456,9 @@ function Prescription_form() {
                           </Col>
                         </Row>
                         {/* Show SELECT only if not 'ANY OTHER MEDICINE' */}
-
-
+                        
                       </div>
                     </td>
-
-
 
                     <td>
                       <input
