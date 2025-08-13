@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import medicineRoutes from './routes/prescription.js';
+import dashboardRoutes from './routes/dashboard.js';
 
 dotenv.config();
 
@@ -61,6 +62,7 @@ app.get('/api/health', (req, res) => {
 
 // app.use('/api', authRoutes);
 app.use("/prescription", medicineRoutes);
+app.use("/dashboard", dashboardRoutes);
 
 app.use((req, res, next) => {
   res.status(404).json({

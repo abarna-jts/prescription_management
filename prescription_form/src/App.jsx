@@ -1,5 +1,6 @@
 import {HashRouter, Routes, Route} from 'react-router-dom';
 import Login from '../src/Components/Login.jsx';
+import Register from '../src/Components/Register.jsx';
 import Prescription_form from './Components/pages/Prescription_form.jsx';
 import Dashboard from '../src/Components/Dashboard.jsx';
 import './App.css'
@@ -16,7 +17,11 @@ function App() {
     <>
       <HashRouter>
         <Routes>
-          <Route path='/' element={<MainLayout><Dashboard /></MainLayout>} />
+
+          <Route path='/' element={<Login/>} />
+          <Route path='/register' element={<Register/>} />
+
+          <Route path='/dashboard' element={<MainLayout><Dashboard /></MainLayout>} />
           <Route path='/prescription_form' element={<MainLayout><Prescription_form/></MainLayout>} />
           <Route path='/all_prescription' element={<MainLayout><All_prescription /></MainLayout>} />
           <Route path='/edit_prescription/:prescription_id' element={<MainLayout><Edit_Prescription /></MainLayout>} />

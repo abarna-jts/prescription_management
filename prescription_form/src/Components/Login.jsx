@@ -13,96 +13,79 @@ function Login() {
     };
 
     return (
-        <Container className="d-flex justify-content-center align-items-center min-vh-100">
-            <Row>
-                <Col>
-                    <div className="wrapper">
-                        <div className="title-text" style={{ marginLeft: isSignup ? "-50%" : "0%" }}>
-                            <div className="title login">Login Form</div>
-                            <div className="title signup">Signup Form</div>
+        <section className="d-flex align-items-center my-5 mt-lg-6 mb-lg-5">
+            <div className="container">
+
+                <div className="d-flex align-items-center justify-content-center col-12">
+                    <div className="bg-white shadow-soft border rounded border-light p-4 p-lg-5 w-100 fmxw-500">
+                        <div className="text-center text-md-center mb-4 mt-md-0">
+                            <h3 className="mb-0">Sign in </h3>
                         </div>
 
-                        <div className="form-container">
-                            <div className="slide-controls">
-                                <input
-                                    type="radio"
-                                    name="slide"
-                                    id="login"
-                                    checked={!isSignup}
-                                    onChange={handleLoginClick}
-                                />
-                                <input
-                                    type="radio"
-                                    name="slide"
-                                    id="signup"
-                                    checked={isSignup}
-                                    onChange={handleSignupClick}
-                                />
-                                <label htmlFor="login" className="slide login">
-                                    Login
-                                </label>
-                                <label htmlFor="signup" className="slide signup">
-                                    Signup
-                                </label>
-                                <div
-                                    className="slider-tab"
-                                    style={{ left: isSignup ? "50%" : "0%" }}
-                                ></div>
+                        <form className="mt-4">
+                            {/* Email */}
+                            <div id="email" className="mb-4">
+                                <label className="form-label">Your Email</label>
+                                <div className="input-group">
+                                    <span className="input-group-text">
+                                        <i className="fa-solid fa-envelope"></i>
+                                    </span>
+                                    <input
+                                        required
+                                        placeholder="example@company.com"
+                                        type="email"
+                                        className="form-control"
+                                        style={{ padding: "10px" }}
+                                    />
+                                </div>
                             </div>
 
-                            <div
-                                className="form-inner"
-                                style={{ marginLeft: isSignup ? "-50%" : "0%" }}
-                            >
-                                {/* Login Form */}
-                                <Form className="login">
-                                    <div className="field">
-                                        <Form.Control type="text" placeholder="Email Address" required />
-                                    </div>
-                                    <div className="field">
-                                        <Form.Control type="password" placeholder="Password" required />
-                                    </div>
-                                    <div className="pass-link">
-                                        <a href="#">Forgot password?</a>
-                                    </div>
-                                    <div className="field btn">
-                                        <div className="btn-layer"></div>
-                                        <Button type="submit" className="w-100" variant="primary">
-                                            Login
-                                        </Button>
-                                    </div>
-                                    <div className="signup-link">
-                                        Not a member?{" "}
-                                        <a href="#" onClick={(e) => { e.preventDefault(); handleSignupClick(); }}>
-                                            Signup now
-                                        </a>
-                                    </div>
-                                </Form>
-
-                                {/* Signup Form */}
-                                <Form className="signup">
-                                    <div className="field">
-                                        <Form.Control type="text" placeholder="Email Address" required />
-                                    </div>
-                                    <div className="field">
-                                        <Form.Control type="password" placeholder="Password" required />
-                                    </div>
-                                    <div className="field">
-                                        <Form.Control type="password" placeholder="Confirm password" required />
-                                    </div>
-                                    <div className="field btn">
-                                        <div className="btn-layer"></div>
-                                        <Button type="submit" className="w-100" variant="success">
-                                            Signup
-                                        </Button>
-                                    </div>
-                                </Form>
+                            {/* Password */}
+                            <div id="password" className="mb-4">
+                                <label className="form-label">Your Password</label>
+                                <div className="input-group">
+                                    <span className="input-group-text">
+                                        <i className="fa-solid fa-lock"></i>
+                                    </span>
+                                    <input
+                                        required
+                                        placeholder="Password"
+                                        type="password"
+                                        className="form-control"
+                                        style={{ padding: "10px" }}
+                                    />
+                                </div>
                             </div>
+
+                            {/* Remember Me */}
+                            <div className="d-flex justify-content-between align-items-center mb-4">
+                                <div>
+                                    <input
+                                        type="checkbox"
+                                        id="defaultCheck5"
+                                        className="me-2 form-check-input"
+                                    />
+                                    <label htmlFor="defaultCheck5" className="mb-0 form-check-label">
+                                        Remember me
+                                    </label>
+                                </div>
+                                <a className="small text-end card-link">Lost password?</a>
+                            </div>
+
+                            <button type="submit" className="w-100 btn btn-primary">
+                                Sign in
+                            </button>
+                        </form>
+                        <div className="d-flex justify-content-center align-items-center mt-4">
+                            <span className="fw-normal">
+                                Not registered?
+                                <a className="fw-bold card-link" href="#/register"> Create account </a>
+                            </span>
                         </div>
                     </div>
-                </Col>
-            </Row>
-        </Container>
+                </div>
+            </div>
+        </section>
     )
 }
 

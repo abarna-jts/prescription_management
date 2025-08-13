@@ -56,6 +56,18 @@ function All_prescription() {
         navigate(`/edit_prescription/${prescription_id}`);
     }
 
+    const handleDelete = async (prescription_id) => {
+        alert("Are you sure want to delete");
+        try {
+            const response = await apiRoute.delete(`/prescription/delete_prescription/${prescription_id}`);
+            console.log(response);
+            alert("Prescription Deleted successfully");
+            getPrescriptionDetails();
+        } catch (error) {
+            console.error('Failed to delete item:', error);
+        }
+    };
+
     const fetchPrescriptionData = (prescription_id) =>{
         navigate(`/pdf_prescription/${prescription_id}`);
     }
@@ -133,9 +145,11 @@ function All_prescription() {
                                                     }}>
                                                         <i className="fas fa-edit"></i>
                                                     </button>
-                                                    {/* <button className="btn btn-danger icon_details">
+                                                    <button className="btn btn-danger icon_details" onClick={() =>{
+                                                        handleDelete(item.prescription_id);
+                                                    }}>
                                                         <i className="fas fa-trash"></i>
-                                                    </button> */}
+                                                    </button>
                                                 </td>
                                             </tr>
 

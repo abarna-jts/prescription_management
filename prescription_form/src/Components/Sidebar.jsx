@@ -6,7 +6,7 @@ function Sidebar() {
             <div className="sidebar border-end">
                 <ul className="sidebar-nav">
                     <li className="nav-item">
-                        <a className="nav-link active" href="/#/">
+                        <a className="nav-link active" href="/#/dashboard">
                             <i className="bi bi-speedometer2 me-2"></i> Dashboard
                         </a>
                     </li>

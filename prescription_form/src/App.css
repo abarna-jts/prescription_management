@@ -140,16 +140,16 @@ ul {
   font-family: Times New Roman, Times, serif;
 }
 
-.prescription_table thead tr th{
-    color: #fff;
+.prescription_table thead tr th {
+  color: #fff;
 }
 
-.btn-primary{
+.btn-primary {
   background-color: #457d99 !important;
   border: none !important;
 }
 
-.css-1nmdiq5-menu{
+.css-1nmdiq5-menu {
   overflow: auto;
   height: auto;
 }
@@ -159,5 +159,43 @@ ul {
 }
 
 .css-1tlcqt-MuiAutocomplete-root .MuiOutlinedInput-root {
-    padding: 0px 9px !important;
+  padding: 0px 9px !important;
+}
+
+.rounded_box {
+  padding: 30px 25px;
+  margin: 0px 15px;
+  border: 1px solid #e4e7ec;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon_class {
+  padding: 13px;
+  background: #cfefff;
+  width: 56px;
+  height: auto;
+  border-radius: 10px;
+}
+.icon_class i{
+  font-size: 22px;
+}
+
+.content_text h3{
+  text-align: start;
+}
+
+.circle_chart{
+ border: 1px solid #e4e7ec;
+  border-radius: 12px;
+}
+
+.dashboard_table tbody tr td{
+  text-wrap: auto;
+}
+
+.CircularProgressbar .CircularProgressbar-text {
+  font-size: 15px !important;
 }

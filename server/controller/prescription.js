@@ -193,9 +193,27 @@ const updatePrescription = async (req, res) => {
     }
 }
 
+const deletePrescription = async (req, res) =>{
+    const prescription_id = req.params.prescription_id;
+
+    const deletequery = "DELETE FROM prescription_table WHERE prescription_id = ?";
+    const values = [
+        prescription_id
+    ];
+
+    db.query(deletequery, values, (err, data) => {
+        if (err) {
+            return res.status(500).json({ message: "Database Error", error: err });
+        }
+        res
+            .status(201)
+            .json({ message: "Prescription Deleted Successfully", data: data });
+    });
+}
 export {
     createPrescription,
     getPrescriptionAll,
     getPrescription,
-    updatePrescription
+    updatePrescription,
+    deletePrescription
 };

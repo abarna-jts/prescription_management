@@ -10,7 +10,7 @@ import profile from '../Components/profile.png';
 
 function NavScrollExample() {
     return (
-        <Navbar expand="lg" className="bg-body-tertiary">
+        <Navbar expand="lg" className="bg-body-tertiary" style={{background:"#fff"}}>
             <Container fluid>
                 <div className="logo_img">
                     <img src={logo} alt="" className='img_fluid' />
